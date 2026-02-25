@@ -1,0 +1,88 @@
+{% extends 'base.html' %} {% block title %}Market Flow • Carteira{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Sua carteira</h1>
+  <p class="muted">Até 10 empresas favoritas • com notas e gráfico.</p>
+</section>
+
+{% if not items %}
+<section class="panel">
+  <p class="muted">
+    Sua carteira está vazia. Vá em
+    <a href="{{ url_for('search_page') }}">Buscar</a> para adicionar empresas.
+  </p>
+</section>
+{% else %}
+<section class="grid" id="portfolio-grid">
+  {% for item in items %}
+  <div
+    class="card"
+    data-symbol="{{ item.company.symbol }}"
+    data-market="{{ item.company.market }}"
+  >
+    <div class="row between">
+      <div>
+        <div class="ticker">{{ item.company.symbol }}</div>
+        <div class="name muted">{{ item.company.name }}</div>
+      </div>
+      <div class="right">
+        <div class="price">—</div>
+        <div class="delta muted">—</div>
+      </div>
+    </div>
+
+    <div class="mini-chart mt">
+      <canvas height="90"></canvas>
+    </div>
+
+    <div class="row between mt">
+      <a
+        class="btn light"
+        href="{{ url_for('company_page', symbol=item.company.symbol) }}?m={{ item.company.market }}"
+        >Abrir</a
+      >
+
+      <form method="post" action="{{ url_for('portfolio_remove') }}">
+        <input type="hidden" name="company_id" value="{{ item.company.id }}" />
+        <button class="btn danger" type="submit">Remover</button>
+      </form>
+    </div>
+
+    <div class="notes mt">
+      <div class="muted">Notas</div>
+      <form
+        method="post"
+        action="{{ url_for('portfolio_add_note') }}"
+        class="row gap mt-sm"
+      >
+        <input type="hidden" name="company_id" value="{{ item.company.id }}" />
+        <input class="input" name="text" placeholder="Escreva uma anotação" />
+        <button class="btn" type="submit">Salvar</button>
+      </form>
+
+      {% if item.notes %}
+      <ul class="note-list mt-sm">
+        {% for n in item.notes[:3] %}
+        <li>
+          <span>{{ n.text }}</span>
+          <small class="muted"
+            >{{ n.created_at.strftime('%d/%m %H:%M') }}</small
+          >
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    const cards = document.querySelectorAll("#portfolio-grid .card");
+    for (const card of cards) {
+      await window.B3Lite.hydratePortfolioCard(card);
+    }
+  });
+</script>
+{% endif %} {% endblock %}

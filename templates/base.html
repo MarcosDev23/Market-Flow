@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Market Flow{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"
+    ></script>
+    <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap row between center">
+        <a class="brand" href="{{ url_for('home') }}">Market Flow</a>
+        <nav class="nav row gap">
+          <a href="{{ url_for('home') }}" class="navlink">Home</a>
+          <a href="{{ url_for('search_page') }}" class="navlink">Buscar</a>
+          <a href="{{ url_for('portfolio_page') }}" class="navlink">Carteira</a>
+        </nav>
+        <div class="fx" title="USD/BRL">
+          <span class="fx-label">USD/BRL</span>
+          <span id="usdbrl">—</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="toasts">
+        {% for cat, msg in messages %}
+        <div class="toast {{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %} {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer wrap">
+      <small
+        >Protótipo educacional • Dados via provedor externo • Sem recomendação
+        financeira.</small
+      >
+    </footer>
+  </body>
+</html>

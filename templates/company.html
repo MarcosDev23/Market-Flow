@@ -1,0 +1,75 @@
+{% extends 'base.html' %} {% block title %}Market Flow • {{ symbol }}{% endblock
+%} {% block content %}
+<section
+  class="panel"
+  id="company"
+  data-symbol="{{ symbol }}"
+  data-market="{{ market }}"
+>
+  <div class="row between start">
+    <div>
+      <div class="muted" id="company-name">—</div>
+      <div class="big" id="company-price">—</div>
+      <div class="muted" id="company-delta">—</div>
+    </div>
+
+    <div class="range row gap" role="tablist">
+      <button class="chip active" data-range="1d">1D</button>
+      <button class="chip" data-range="5d">5D</button>
+      <button class="chip" data-range="1m">1M</button>
+      <button class="chip" data-range="6m">6M</button>
+      <button class="chip" data-range="ytd">YTD</button>
+      <button class="chip" data-range="1y">1Y</button>
+      <button class="chip" data-range="5y">5Y</button>
+    </div>
+  </div>
+
+  <div class="chart mt">
+    <canvas id="mainChart" height="140"></canvas>
+  </div>
+
+  <div class="stats mt">
+    <div class="stat">
+      <div class="muted">Abrir</div>
+      <div id="st-open">—</div>
+    </div>
+    <div class="stat">
+      <div class="muted">Volume</div>
+      <div id="st-vol">—</div>
+    </div>
+    <div class="stat">
+      <div class="muted">Mínima do dia</div>
+      <div id="st-low">—</div>
+    </div>
+    <div class="stat">
+      <div class="muted">Máxima do dia</div>
+      <div id="st-high">—</div>
+    </div>
+    <div class="stat">
+      <div class="muted">Fech. anterior</div>
+      <div id="st-prev">—</div>
+    </div>
+    <div class="stat">
+      <div class="muted">Moeda</div>
+      <div id="st-cur">—</div>
+    </div>
+  </div>
+
+  <div class="row between mt">
+    <form method="post" action="{{ url_for('portfolio_add') }}" class="row gap">
+      <input type="hidden" name="symbol" value="{{ symbol }}" />
+      <input type="hidden" name="market" value="{{ market }}" />
+      <button class="btn" type="submit">Adicionar à carteira</button>
+    </form>
+
+    <a class="btn light" href="{{ url_for('portfolio_page') }}">Ver carteira</a>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const root = document.querySelector("#company");
+    window.B3Lite.initCompanyPage(root);
+  });
+</script>
+{% endblock %}

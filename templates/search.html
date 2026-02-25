@@ -1,0 +1,54 @@
+{% extends 'base.html' %} {% block title %}Market Flow • Buscar{% endblock %} {%
+block content %}
+<section class="page-head">
+  <h1>Buscar empresas</h1>
+  <p class="muted">
+    Pesquise por símbolo (ex: PETR4 / VALE3 / NU / AAPL). Para B3 use o símbolo
+    sem .SA.
+  </p>
+</section>
+
+<section class="panel">
+  <form class="row gap" id="search-form">
+    <select id="market" class="input">
+      <option value="b3">B3</option>
+      <option value="us">EUA</option>
+    </select>
+    <input
+      id="symbol"
+      class="input"
+      placeholder="Digite o símbolo"
+      autocomplete="off"
+    />
+    <button class="btn" type="submit">Buscar</button>
+  </form>
+
+  <div id="search-result" class="mt"></div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.querySelector("#search-form");
+    const out = document.querySelector("#search-result");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      out.innerHTML = "";
+
+      const market = document.querySelector("#market").value;
+      const symbol = document
+        .querySelector("#symbol")
+        .value.trim()
+        .toUpperCase();
+      if (!symbol) return;
+
+      const card = await window.B3Lite.renderQuoteCard({
+        symbol,
+        market,
+        showActions: true,
+      });
+      out.appendChild(card);
+    });
+  });
+</script>
+{% endblock %}

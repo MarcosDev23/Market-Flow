@@ -1,0 +1,35 @@
+{% extends 'base.html' %} {% block title %}Market Flow • Home{% endblock %} {%
+block content %}
+<section class="page-head">
+  <h1>Visão geral do mercado</h1>
+  <p class="muted">Movers do dia • filtro local por símbolo/nome.</p>
+</section>
+
+<section class="panel">
+  <div class="row between center" style="gap: 12px; flex-wrap: wrap">
+    <div class="row gap center" style="flex-wrap: wrap">
+      <div class="seg" role="tablist" aria-label="Movers">
+        <button class="seg-btn active" data-dir="up">Em alta</button>
+        <button class="seg-btn" data-dir="down">Em baixa</button>
+      </div>
+
+      <input
+        id="homeSearch"
+        class="input"
+        placeholder="Buscar no Top (ex: PETR, VALE, Itaú…)"
+        style="min-width: 320px"
+      />
+    </div>
+
+    <div class="muted" id="homeMeta">—</div>
+  </div>
+
+  <div class="grid cards mt" id="movers-list"></div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    window.B3Lite.initHomeMovers();
+  });
+</script>
+{% endblock %}
